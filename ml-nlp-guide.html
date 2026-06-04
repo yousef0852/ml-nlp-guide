@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ML & NLP Comprehensive Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="read-progress" id="readProgress"></div>
+
+  <div class="header-bar">
+    <h1>🧠 ML & NLP Guide</h1>
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+      <span class="icon-sun" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </span>
+      <span class="icon-moon" aria-hidden="true" style="display:none;">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+      <span id="themeLabel">Dark mode</span>
+    </button>
+  </div>
+
+  <div class="layout">
+    <aside class="toc-sidebar">
+      <div class="toc-title">On this page</div>
+      <nav class="toc-nav" id="tocNav"></nav>
+    </aside>
+
+    <main class="main-content">
+      <header class="hero">
+        <h1>Comprehensive Guide to Machine Learning & NLP Foundations</h1>
+        <p class="subtitle">From Linear Models to Word Embeddings — A Complete Breakdown</p>
+      </header>
+
+      <section class="section" id="1-the-linear-model">
+        <h2><span class="num">1.</span> The Linear Model</h2>
+        <p>The <strong>simplest model</strong> in all of machine learning is:</p>
+        <div class="code-block"><pre><code>y = Wx + b</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <h3>What Each Symbol Means</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Symbol</th><th>Name</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+              <tr><td><code>x</code></td><td>Input / Features</td><td>The raw data you feed in</td><td><code>x = [word_count, sentence_length]</code></td></tr>
+              <tr><td><code>W</code></td><td>Weights</td><td>How much influence each feature has</td><td>A matrix of numbers the model learns</td></tr>
+              <tr><td><code>b</code></td><td>Bias</td><td>Shifts the output up or down</td><td>Allows the model to fit data not centered at the origin</td></tr>
+              <tr><td><code>y</code></td><td>Output</td><td>The prediction</td><td>A class label, a score, etc.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>What Does It Do Geometrically?</h3>
+        <p>In 2D space, a linear model draws a <strong>straight line</strong> to separate two classes:</p>
+        <div class="code-block"><pre><code>ax + by + c = 0</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>In 3D, it draws a <strong>plane</strong>. In higher dimensions, it draws a <strong>hyperplane</strong>.</p>
+        <h3>Concrete Example</h3>
+        <p>Imagine classifying an email as spam or not-spam:</p>
+        <div class="code-block"><pre><code>x = [number_of_links, number_of_caps, message_length]
+W = [0.8, 0.6, -0.1]     ← learned weights
+b = -2.0                   ← learned bias
+
+y = (0.8 × links) + (0.6 × caps) + (-0.1 × length) - 2.0</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>If <code>y > 0</code> → Spam. If <code>y < 0</code> → Not spam.</p>
+      </section>
+
+      <section class="section" id="2-the-problem-with-linear-models">
+        <h2><span class="num">2.</span> The Problem with Linear Models</h2>
+        <p>Linear models are powerful but have a <strong>fundamental limitation</strong>:</p>
+        <blockquote>
+          <p>✅ They can learn <strong>linear</strong> relationships</p>
+          <p>❌ They <strong>cannot</strong> learn <strong>non-linear</strong> relationships</p>
+        </blockquote>
+        <h3>The XOR Problem — A Classic Example</h3>
+        <p>Consider this truth table:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Input A</th><th>Input B</th><th>Output (A XOR B)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td><td>0</td></tr>
+              <tr><td>0</td><td>1</td><td>1</td></tr>
+              <tr><td>1</td><td>0</td><td>1</td></tr>
+              <tr><td>1</td><td>1</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If you plot these 4 points, <strong>no single straight line</strong> can separate the 1s from the 0s. The pattern is inherently non-linear.</p>
+        <div class="code-block"><pre><code>  B
+  |
+1 |  ○  ✕
+  |
+0 |  ✕  ○
+  +--------A
+     0    1
+
+○ = Output 0
+✕ = Output 1
+→ No straight line can separate them!</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>This means: <strong>A single linear model cannot solve XOR.</strong> This was actually a major crisis in early AI, famously described by Minsky & Papert in 1969.</p>
+      </section>
+
+      <section class="section" id="3-neural-networks">
+        <h2><span class="num">3.</span> Neural Networks</h2>
+        <p>The solution: <strong>stack multiple layers</strong> to build a network that can model complex, non-linear patterns.</p>
+        <h3>Architecture</h3>
+        <div class="code-block"><pre><code>Input Layer
+    ↓
+Hidden Layer 1  ← learns low-level features
+    ↓
+Hidden Layer 2  ← learns high-level features
+    ↓
+Output Layer    ← makes the final prediction</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <h3>What Happens in Each Layer?</h3>
+        <p>Every layer performs <strong>two operations</strong>:</p>
+        <p><strong>Step 1 — Linear transformation:</strong></p>
+        <div class="code-block"><pre><code>z = Wx + b</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p><strong>Step 2 — Activation:</strong></p>
+        <div class="code-block"><pre><code>a = f(z)</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>Where <code>f</code> is an <strong>activation function</strong> (more on this below).</p>
+        <h3>A Concrete Example</h3>
+        <p>Say you're building a network to recognize handwritten digits (0–9):</p>
+        <ul>
+          <li><strong>Layer 1</strong> might detect edges and curves</li>
+          <li><strong>Layer 2</strong> might detect shapes like loops or lines</li>
+          <li><strong>Layer 3</strong> might combine those into digit patterns</li>
+          <li><strong>Output</strong> picks the most likely digit</li>
+        </ul>
+        <p>Each layer transforms the data into a new, more useful representation.</p>
+      </section>
+
+      <section class="section" id="4-activation-functions">
+        <h2><span class="num">4.</span> Activation Functions</h2>
+        <h3>Why Are They Necessary?</h3>
+        <p>Imagine a 2-layer network <strong>without</strong> activation functions:</p>
+        <div class="code-block"><pre><code>Layer 1:  z₁ = W₁x + b₁
+Layer 2:  z₂ = W₂z₁ + b₂</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>Substitute Layer 1 into Layer 2:</p>
+        <div class="code-block"><pre><code>z₂ = W₂(W₁x + b₁) + b₂
+   = (W₂W₁)x + (W₂b₁ + b₂)
+   = W_newx + b_new</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p><strong>You just collapsed it into a single linear model.</strong> No matter how many layers you add, without activation functions, the entire network is equivalent to one linear layer.</p>
+        <h3>Common Activation Functions</h3>
+        <h4>ReLU (Rectified Linear Unit)</h4>
+        <div class="code-block"><pre><code>f(z) = max(0, z)</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <ul>
+          <li>If <code>z = -5</code> → output is <code>0</code>; if <code>z = 3</code> → output is <code>3</code></li>
+          <li><strong>Fast to compute</strong>, works great in deep networks</li>
+          <li>Most commonly used today</li>
+        </ul>
+        <h4>Sigmoid</h4>
+        <div class="code-block"><pre><code>f(z) = 1 / (1 + e^(-z))</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <ul>
+          <li>Outputs values between <strong>0 and 1</strong></li>
+          <li>Great for <strong>binary classification</strong></li>
+          <li>Problem: "vanishing gradients" in deep networks</li>
+        </ul>
+        <h4>Tanh (Hyperbolic Tangent)</h4>
+        <div class="code-block"><pre><code>f(z) = (e^z - e^(-z)) / (e^z + e^(-z))</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <ul>
+          <li>Outputs values between <strong>-1 and 1</strong></li>
+          <li>Zero-centered (better than sigmoid for hidden layers)</li>
+          <li>Also suffers from vanishing gradients</li>
+        </ul>
+      </section>
+
+      <section class="section" id="5-learnable-parameters">
+        <h2><span class="num">5.</span> Learnable Parameters</h2>
+        <h3>What Does a Model Actually Learn?</h3>
+        <p>A neural network learns its <strong>parameters</strong>:</p>
+        <ul>
+          <li><strong>Weights (W)</strong> — how strongly each input influences each output</li>
+          <li><strong>Biases (b)</strong> — a constant offset that shifts the decision boundary</li>
+        </ul>
+        <p>These are called <strong>Learnable Parameters</strong> because they start as random values and are gradually improved through training.</p>
+        <h3>How Many Parameters Does a Model Have?</h3>
+        <p>For a single layer with input size 784 (e.g., 28×28 pixel image) and output size 256 neurons:</p>
+        <div class="code-block"><pre><code>Weights: 784 × 256 = 200,704
+Biases:  256
+Total:   200,960 parameters</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>Modern LLMs (like GPT-4) have <strong>hundreds of billions</strong> of parameters.</p>
+      </section>
+
+      <section class="section" id="6-optimization">
+        <h2><span class="num">6.</span> Optimization — How Networks Learn</h2>
+        <h3>The Core Idea</h3>
+        <p>Learning = finding the values of <code>W</code> and <code>b</code> that make predictions as accurate as possible. This is done by <strong>minimizing a Loss Function <code>L</code></strong>, which measures how wrong the model is.</p>
+        <h3>Loss Functions (Examples)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Task</th><th>Common Loss Function</th></tr></thead>
+            <tbody>
+              <tr><td>Binary Classification</td><td>Binary Cross-Entropy</td></tr>
+              <tr><td>Multi-class Classification</td><td>Categorical Cross-Entropy</td></tr>
+              <tr><td>Regression</td><td>Mean Squared Error (MSE)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3>Gradient Descent</h3>
+        <div class="code-block"><pre><code>θ = θ - η∇L</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>Where: <code>θ</code> (theta) = parameters (W and b); <code>η</code> (eta) = <strong>learning rate</strong>; <code>∇L</code> = <strong>gradient</strong>.</p>
+        <p><strong>Intuition:</strong> Imagine you're blindfolded on a hilly terrain and want to find the lowest valley. Gradient descent tells you which direction is "downhill" and takes a step in that direction.</p>
+        <h3>Popular Optimization Algorithms</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Algorithm</th><th>Description</th><th>Advantage</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Gradient Descent</strong></td><td>Computes gradient over entire dataset</td><td>Stable but slow</td></tr>
+              <tr><td><strong>SGD</strong></td><td>One sample at a time</td><td>Fast but noisy</td></tr>
+              <tr><td><strong>Adam</strong></td><td>Adaptive learning rates per parameter</td><td>Best of both worlds; most popular</td></tr>
+              <tr><td><strong>RMSProp</strong></td><td>Maintains moving average of gradients</td><td>Good for RNNs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Backpropagation</strong> — the chain rule applied backwards through the network to calculate how much each weight contributed to the error.</p>
+      </section>
+
+      <section class="section" id="7-the-text-problem">
+        <h2><span class="num">7.</span> The Text Problem</h2>
+        <p>Neural networks are mathematical machines. They only understand numbers. But language is:</p>
+        <div class="code-block"><pre><code>"I love artificial intelligence"</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>This is not a number. We need a way to <strong>represent text as numbers</strong> while preserving meaning.</p>
+      </section>
+
+      <section class="section" id="8-one-hot-encoding">
+        <h2><span class="num">8.</span> One-Hot Encoding</h2>
+        <h3>How It Works</h3>
+        <ol>
+          <li>Build a <strong>vocabulary</strong> (list of all unique words)</li>
+          <li>Assign each word an index</li>
+          <li>Represent each word as a vector of all zeros, with a <code>1</code> at that word's index</li>
+        </ol>
+        <p><strong>Example:</strong> Vocabulary <code>["I", "love", "AI", "hate", "cats"]</code> → "I" = [1,0,0,0,0], "love" = [0,1,0,0,0], etc.</p>
+        <h3>Problems with One-Hot Encoding</h3>
+        <p><strong>Curse of Dimensionality:</strong> Real vocabularies are massive — each word vector can be 100,000 dimensions. <strong>No Semantic Meaning:</strong> The distance between "king" and "queen" is the same as "king" and "car". <strong>No Relationship Between Words:</strong> The model can't know that "big" and "large" mean similar things.</p>
+      </section>
+
+      <section class="section" id="9-word-embeddings">
+        <h2><span class="num">9.</span> Word Embeddings</h2>
+        <p>Instead of huge, sparse one-hot vectors, map each word to a <strong>small, dense vector</strong> that captures meaning. Semantically similar words end up <strong>close together</strong> in vector space.</p>
+        <h3>Famous Analogy: Word Arithmetic</h3>
+        <div class="code-block"><pre><code>king - man + woman ≈ queen
+Paris - France + Italy ≈ Rome
+walking - walk + swim ≈ swimming</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+        <p>The model has learned <strong>real semantic structure</strong> of language — without ever being explicitly taught grammar or word meanings.</p>
+      </section>
+
+      <section class="section" id="10-word2vec">
+        <h2><span class="num">10.</span> Word2Vec</h2>
+        <p>Word2Vec (2013, by Mikolov et al. at Google) is a simple <strong>neural network</strong> that learns word embeddings by training on a massive text corpus.</p>
+        <blockquote><p><strong>Words that appear in similar contexts have similar meanings.</strong></p></blockquote>
+        <h3>Two Training Approaches</h3>
+        <p><strong>CBOW — Continuous Bag of Words:</strong> Predict the target word from its surrounding context. <strong>Skip-Gram:</strong> Predict the surrounding context from a single word. Skip-gram tends to work better for rare words; CBOW is faster to train.</p>
+      </section>
+
+      <section class="section" id="11-word2vec-architecture">
+        <h2><span class="num">11.</span> Word2Vec Architecture</h2>
+        <p>Pipeline: Input word (One-Hot) → Embedding Matrix W (V×D) → Hidden vector h → Output Matrix W' → Softmax → Probability over all words.</p>
+        <p>The rows of <code>W</code> are the word embeddings we care about. Multiplying a one-hot vector by a matrix is equivalent to <strong>looking up a row</strong> — this is why embedding layers are implemented as efficient lookup tables.</p>
+      </section>
+
+      <section class="section" id="12-dot-product-similarity">
+        <h2><span class="num">12.</span> Dot Product Similarity</h2>
+        <p>The model computes similarity between hidden vector <code>h</code> and each output word vector using the <strong>dot product</strong>: <code>u_j = h · w'_j</code>. The dot product is large when two vectors point in the same direction. Softmax converts scores into a probability distribution over the vocabulary.</p>
+      </section>
+
+      <section class="section" id="13-distributional-hypothesis">
+        <h2><span class="num">13.</span> Distributional Hypothesis</h2>
+        <blockquote><p><strong>"You shall know a word by the company it keeps."</strong> — J.R. Firth, 1957</p></blockquote>
+        <p>Words that appear in <strong>similar contexts</strong> have <strong>similar meanings</strong>. After training on a large corpus, Word2Vec automatically discovers countries→capitals, gender relationships, verb tenses, and comparative adjectives — all from raw text.</p>
+      </section>
+
+      <section class="section" id="14-limitations-of-word2vec">
+        <h2><span class="num">14.</span> Limitations of Word2Vec</h2>
+        <p><strong>Static Representations (Polysemy):</strong> Each word gets one fixed vector — "bank" (financial vs river) gets the same vector. <strong>Rare Words Learn Poorly:</strong> Few gradient updates → weak embedding. <strong>Out-of-Vocabulary Words:</strong> Words not seen during training have no embedding. (Partially solved by FastText and BPE.)</p>
+      </section>
+
+      <section class="section" id="15-representing-sentences">
+        <h2><span class="num">15.</span> Representing Sentences with Word2Vec</h2>
+        <p><strong>Method 1 — Averaging:</strong> Sentence vector = mean of word vectors. Problem: loses word order ("Dog bites man" vs "Man bites dog" → same vector). <strong>Method 2 — Concatenation:</strong> Vector length depends on sentence length; networks need fixed-size inputs. Neither method captures word order, long-range dependencies, or dynamic context.</p>
+      </section>
+
+      <section class="section" id="16-the-road-ahead">
+        <h2><span class="num">16.</span> The Road Ahead — NLP Evolution Map</h2>
+        <p>Word2Vec (2013) → RNNs → LSTM/GRU → Attention (2015) → Transformer (2017) → BERT, GPT, T5 (2018+) → LLMs (2020s).</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concept</th><th>What It Solves</th></tr></thead>
+            <tbody>
+              <tr><td>Linear Models</td><td>Basic prediction</td></tr>
+              <tr><td>Neural Networks</td><td>Non-linear patterns</td></tr>
+              <tr><td>Activation Functions</td><td>Preventing network collapse</td></tr>
+              <tr><td>Optimization / Backprop</td><td>How networks learn</td></tr>
+              <tr><td>Word Embeddings</td><td>Compact, meaningful text representation</td></tr>
+              <tr><td>Word2Vec (CBOW & Skip-gram)</td><td>Learning embeddings from context</td></tr>
+              <tr><td>Distributional Hypothesis</td><td>The "why" behind embeddings</td></tr>
+              <tr><td>Static Embedding Limitations</td><td>Motivation for contextual models</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <blockquote><p>These concepts are the <strong>DNA of every modern AI language model</strong>, including the one that may have helped write this document.</p></blockquote>
+      </section>
+
+      <!-- Related Papers -->
+      <section class="section papers-section" id="related-papers">
+        <h2><span class="num">—</span> Related Papers</h2>
+        <p class="section-title">Summaries, structure, and visuals for papers linked to this guide</p>
+
+        <article class="paper-card">
+          <div class="paper-header">
+            <h3 class="paper-title">Efficient Estimation of Word Representations in Vector Space</h3>
+            <div class="paper-meta">
+              <span>Mikolov et al.</span>
+              <span>2013</span>
+              <span>Google / ICLR</span>
+            </div>
+            <div class="paper-links">
+              <a href="assets/papers/1301.3781v3.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/tmikolov/word2vec" target="_blank" rel="noopener">Code (GitHub)</a>
+            </div>
+          </div>
+
+          <div class="paper-block">
+            <h4>Core idea</h4>
+            <p>Learn dense, low-dimensional word vectors by <strong>predicting words from context</strong>. Two architectures: <strong>CBOW</strong> (predict the center word from surrounding words) and <strong>Skip-gram</strong> (predict context from the center word). Meaning is captured implicitly: words in similar contexts get similar vectors, and relations like <code>king − man + woman ≈ queen</code> emerge in vector space. Training uses hierarchical softmax to avoid expensive full softmax over the whole vocabulary.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Problem it addresses</h4>
+            <p>One-hot and count-based representations are huge, sparse, and do not capture semantic similarity. We need a compact representation where similar words are close and where the model can generalize from co-occurrence patterns.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What it solves</h4>
+            <p>Distributed word embeddings that capture <strong>semantic similarity</strong> and linear analogies; efficient training via hierarchical softmax (O(log V) instead of O(V)); strong results on word similarity and analogy benchmarks. Scale (large corpus, 300–600 dimensions) is key to quality.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What remains</h4>
+            <p>One vector per word → no handling of polysemy (“bank” has one vector). Rare words get few updates and weak embeddings. Out-of-vocabulary words have no vector. Word order is ignored (context is a bag). These are addressed later by GloVe (global statistics), FastText (subwords), and contextual models.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Structure</h4>
+            <ul class="paper-structure-list">
+              <li><span class="arrow">→</span> Abstract &amp; intro: motivation for dense representations</li>
+              <li><span class="arrow">→</span> Previous work: NNLM, RNNLM, latent representations</li>
+              <li><span class="arrow">→</span> New models: CBOW and Skip-gram objectives and training</li>
+              <li><span class="arrow">→</span> Complexity: comparison with NNLM, hierarchical softmax</li>
+              <li><span class="arrow">→</span> Experiments: similarity, analogy, NCE/negative sampling</li>
+              <li><span class="arrow">→</span> Conclusion: simple models, large data, linear structure</li>
+            </ul>
+          </div>
+
+          <div class="paper-block">
+            <h4>Visual — CBOW vs Skip-gram</h4>
+            <div class="two-diagrams">
+              <figure class="paper-visual-wrap">
+                <figcaption>CBOW: context → target word</figcaption>
+                <svg class="paper-diagram" viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <marker id="arrow1" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon class="arrowhead" points="0 0, 8 4, 0 8" /></marker>
+                  </defs>
+                  <text x="20" y="22" class="node">w(t−2)</text>
+                  <text x="20" y="52" class="node">w(t−1)</text>
+                  <text x="20" y="82" class="node">w(t+1)</text>
+                  <text x="20" y="112" class="node">w(t+2)</text>
+                  <path class="edge" d="M 45 30 L 95 65" marker-end="url(#arrow1)" />
+                  <path class="edge" d="M 45 60 L 95 65" marker-end="url(#arrow1)" />
+                  <path class="edge" d="M 45 90 L 95 65" marker-end="url(#arrow1)" />
+                  <path class="edge" d="M 45 120 L 95 65" marker-end="url(#arrow1)" />
+                  <rect x="100" y="50" width="80" height="30" rx="6" class="node node-center" />
+                  <text x="140" y="70" text-anchor="middle" class="node" fill="currentColor">SUM / avg</text>
+                  <path class="edge" d="M 180 65 L 220 65" marker-end="url(#arrow1)" />
+                  <text x="250" y="70" text-anchor="middle" class="node">w(t)</text>
+                </svg>
+              </figure>
+              <figure class="paper-visual-wrap">
+                <figcaption>Skip-gram: target word → context</figcaption>
+                <svg class="paper-diagram" viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <defs>
+                    <marker id="arrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><polygon class="arrowhead" points="0 0, 8 4, 0 8" /></marker>
+                  </defs>
+                  <text x="20" y="70" text-anchor="start" class="node">w(t)</text>
+                  <rect x="95" y="50" width="90" height="40" rx="6" class="node node-center" />
+                  <text x="140" y="75" text-anchor="middle" class="node" fill="currentColor">Projection</text>
+                  <path class="edge" d="M 55 70 L 95 70" marker-end="url(#arrow2)" />
+                  <path class="edge" d="M 185 55 L 225 35" marker-end="url(#arrow2)" />
+                  <path class="edge" d="M 185 70 L 225 70" marker-end="url(#arrow2)" />
+                  <path class="edge" d="M 185 85 L 225 105" marker-end="url(#arrow2)" />
+                  <text x="255" y="32" text-anchor="middle" class="node">w(t−2)</text>
+                  <text x="255" y="72" text-anchor="middle" class="node">w(t−1), w(t+1)</text>
+                  <text x="255" y="108" text-anchor="middle" class="node">w(t+2)</text>
+                </svg>
+              </figure>
+            </div>
+            <p style="margin-top:1rem; font-size:0.9rem; color: var(--text-muted);">Pipeline: One-hot → embedding matrix W (V×D) → hidden vector h → output matrix W′ → Softmax (or hierarchical softmax) → probability over vocabulary.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Try it: Gensim (Word2Vec in Python)</h4>
+            <p>Same algorithm as the paper; run in Python with a small corpus to see embeddings and similarity.</p>
+            <div class="code-block"><pre><code>from gensim.models import Word2Vec
+
+sentences = [
+    ["the", "cat", "sat", "on", "the", "mat", "."],
+    ["the", "dog", "sat", "on", "the", "mat", "."],
+    ["cats", "and", "dogs", "are", "animals", "."],
+    ["the", "cat", "and", "the", "dog", "played", "."],
+]
+model = Word2Vec(sentences, vector_size=8, window=2, min_count=1,
+                 sg=1, negative=3, epochs=5, alpha=0.025, seed=42)
+wv = model.wv
+print("Vocab size:", len(wv))
+print("Embedding for 'cat':", wv["cat"])
+print("Cosine sim(cat, dog):", wv.similarity("cat", "dog"))
+print("Most similar to 'cat':", wv.most_similar("cat", topn=3))</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+            <h4 style="margin-top:1rem;">Expected output (example)</h4>
+            <pre style="font-size:0.85rem; margin:0.5rem 0; background:var(--code-bg); color:var(--code-text); padding:1rem; border-radius:8px; overflow-x:auto;">Vocab size: 13
+Embedding for 'cat': [ 0.01 -0.09  0.06  0.05  0.11  0.06 -0.03  0.12 ]
+Embedding for 'dog': [ 0.07  0.04 -0.02  0.08  0.01 -0.01 -0.01 -0.07 ]
+Cosine sim(cat, dog): -0.26
+Most similar to 'cat': [('.', 0.69), ('and', 0.67), ('mat', 0.40)]</pre>
+            <h4>Explanation of the results</h4>
+            <ul>
+              <li><strong>Vocab size (13):</strong> Number of unique words in the corpus. With only 4 sentences, the vocabulary is small.</li>
+              <li><strong>Embedding for 'cat' / 'dog':</strong> Each word is a vector of 8 floats (vector_size=8). The model learned these numbers so that words in similar contexts end up with similar vectors.</li>
+              <li><strong>Cosine sim(cat, dog):</strong> Measures how “aligned” the two vectors are (−1 to 1). Here it can be negative or low because the corpus is tiny; with a large corpus, cat and dog usually get positive similarity (e.g. 0.5–0.8).</li>
+              <li><strong>Most similar to 'cat':</strong> Words whose vectors are closest to cat’s. On this tiny corpus you may see “.”, “and”, “mat” (same sentence context); on a large corpus you’d see “dog”, “kitten”, “animal”, etc.</li>
+            </ul>
+            <p style="font-size:0.9rem; color: var(--text-muted);">Full walkthrough and from-scratch implementation: see <code>word2vec_from_scratch.ipynb</code> in this project.</p>
+          </div>
+        </article>
+
+        <article class="paper-card">
+          <div class="paper-header">
+            <h3 class="paper-title">Distributed Representations of Words and Phrases and their Compositionality</h3>
+            <div class="paper-meta">
+              <span>Mikolov et al.</span>
+              <span>2013</span>
+              <span>Google / NeurIPS</span>
+            </div>
+            <div class="paper-links">
+              <a href="assets/papers/1310.4546v1.pdf" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/1310.4546" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/tmikolov/word2vec" target="_blank" rel="noopener">Code (GitHub)</a>
+            </div>
+          </div>
+
+          <div class="paper-block">
+            <h4>Core idea</h4>
+            <p>Same Skip-gram objective as Paper 1, but with three changes: <strong>negative sampling</strong> (train on one positive + k random negatives instead of full softmax), <strong>subsampling</strong> of very frequent words so rare words get more updates, and <strong>phrase tokens</strong> (merge frequent bigrams like “New_York” into single units so multi-word expressions get their own vectors).</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Problem it addresses</h4>
+            <p>Hierarchical softmax is still costly; very frequent words (“the”, “a”) dominate training; and multi-word expressions (“ice_cream”, “New_York”) are not naturally represented as single meaning units.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What it solves</h4>
+            <p>Faster and often better training via negative sampling; better balance for rare words via subsampling; phrase-level vectors for common expressions and improved compositionality (e.g. vector(“Germany”) + vector(“capital”) ≈ vector(“Berlin”)).</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What remains</h4>
+            <p>Still one vector per (word or phrase) token; rare and OOV words are not addressed. Word order and full sentence structure are still ignored. GloVe and FastText attack different aspects (global statistics, subwords).</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Structure</h4>
+            <ul class="paper-structure-list">
+              <li><span class="arrow">→</span> Intro: extending Skip-gram for speed and quality</li>
+              <li><span class="arrow">→</span> Hierarchical softmax recap; negative sampling objective (NCE-style)</li>
+              <li><span class="arrow">→</span> Subsampling of frequent words (formula and effect)</li>
+              <li><span class="arrow">→</span> Learning phrase representations (bigram scoring, merging)</li>
+              <li><span class="arrow">→</span> Experiments: word similarity, analogy, phrase analogies</li>
+              <li><span class="arrow">→</span> Conclusion: negative sampling + subsampling + phrases = state-of-the-art at the time</li>
+            </ul>
+          </div>
+
+          <div class="paper-block">
+            <h4>Visual — Negative sampling vs full softmax</h4>
+            <p style="margin-bottom:0.75rem;">For each (center word, context word) pair: <strong>Full softmax</strong> normalizes over all V words (expensive). <strong>Negative sampling</strong> treats it as binary: one positive (true context) + k negatives (random words from a unigram table). Only k+1 outputs are updated per step.</p>
+            <pre style="font-size:0.85rem; margin:0; background:var(--code-bg); color:var(--code-text); padding:1rem; border-radius:8px;">Skip-gram step:  center = "cat", context = "sat"
+Positive pair: (cat, sat) → label 1
+Negatives (e.g. k=3): (cat, "the"), (cat, "matrix"), (cat, "run") → label 0
+Update: maximize P(sat|cat), minimize P(the|cat), P(matrix|cat), P(run|cat)</pre>
+          </div>
+        </article>
+
+        <div class="paper-card" style="border-left: 4px solid var(--accent);">
+          <h4 style="margin-top:0;">How the two Word2Vec papers connect</h4>
+          <p>Paper 1 introduces CBOW and Skip-gram with hierarchical softmax. Paper 2 keeps the same objective but adds negative sampling, subsampling, and phrase tokens. Together they define the standard Word2Vec pipeline; <code>word2vec.c</code> implements both.</p>
+        </div>
+
+        <article class="paper-card">
+          <div class="paper-header">
+            <h3 class="paper-title">GloVe: Global Vectors for Word Representation</h3>
+            <div class="paper-meta">
+              <span>Pennington et al.</span>
+              <span>2014</span>
+              <span>Stanford / EMNLP</span>
+            </div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/1412.3555" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/1412.3555" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/stanfordnlp/GloVe" target="_blank" rel="noopener">Code (GitHub)</a>
+            </div>
+          </div>
+
+          <div class="paper-block">
+            <h4>Core idea</h4>
+            <p>Learn word vectors from <strong>global word–word co-occurrence statistics</strong> of the whole corpus. Build a co-occurrence matrix (how often words appear near each other), then fit vectors so that dot products approximate <strong>log co-occurrence ratios</strong>. Meaning is encoded in these ratios—e.g. “ice” vs “steam” differ by which context words (solid, gas, water) co-occur with them.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Problem it addresses</h4>
+            <p>Word2Vec learns from many local prediction events; the statistical reason behind the learned vector relationships was not explicitly modeled. GloVe asks: can we use <strong>global</strong> corpus statistics and give a clearer interpretation of why embeddings capture meaning?</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What it solves</h4>
+            <p>A more explicit statistical view: vectors are trained so that <code>w_i^T w_j + b_i + b_j ≈ log X_ij</code> (co-occurrence count). Often better on analogy and similarity tasks; training uses only non-zero co-occurrence entries. Complements Word2Vec with a count-based + prediction hybrid.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What remains</h4>
+            <p>Still relies on context windows, so word order and full sequential structure are not modeled. Rare and OOV words are not specially handled. FastText addresses OOV/morphology; contextual models (Phase B/C) address context sensitivity.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Structure</h4>
+            <ul class="paper-structure-list">
+              <li><span class="arrow">→</span> Motivation: limits of local prediction (Word2Vec)</li>
+              <li><span class="arrow">→</span> Co-occurrence matrix and the ratio intuition</li>
+              <li><span class="arrow">→</span> Objective (weighted least squares on log co-occurrence)</li>
+              <li><span class="arrow">→</span> Training and experiments (analogy, similarity)</li>
+            </ul>
+          </div>
+
+          <div class="paper-block">
+            <h4>Visual — Co-occurrence ratios encode meaning</h4>
+            <p>Compare <strong>ice</strong> vs <strong>steam</strong>: which words co-occur with each? The important signal is the <strong>ratio</strong> of co-occurrence probabilities (e.g. P(solid|ice) / P(solid|steam) vs P(gas|ice) / P(gas|steam)). GloVe fits vectors so that such ratios are captured in the embedding space.</p>
+            <pre style="font-size:0.85rem; margin:0.5rem 0; background:var(--code-bg); color:var(--code-text); padding:1rem; border-radius:8px;">ice    → co-occurs with: solid, water, cold, ...
+steam  → co-occurs with: gas, water, hot, ...
+water  → co-occurs with both
+Ratio P(solid|ice)/P(solid|steam) is large; P(gas|ice)/P(gas|steam) is small.
+GloVe: w_ice^T w_solid + ... ≈ log X_ice,solid  (and similarly for ratios).</pre>
+          </div>
+
+          <div class="paper-block">
+            <h4>Try it: GloVe with Gensim</h4>
+            <p>Gensim can train GloVe-style models via <code>gensim.models.word2vec</code> with a co-occurrence-based pipeline, or use the <code>glove-python</code> package. Example with a small corpus:</p>
+            <div class="code-block"><pre><code># Install: pip install glove-python (or use Gensim's Word2Vec for comparison)
+from gensim.models import Word2Vec  # GloVe: use co-occurrence matrix then train
+
+# Minimal idea: build co-occurrence from corpus, then fit GloVe objective.
+# Full GloVe training: see https://github.com/stanfordnlp/GloVe
+# Quick alternative: compare Word2Vec vs pre-trained GloVe vectors from Stanford.</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+            <p style="font-size:0.9rem; color: var(--text-muted);">For a full run, clone <a href="https://github.com/stanfordnlp/GloVe" target="_blank" rel="noopener">Stanford GloVe</a>, build the co-occurrence matrix with <code>vocab_count</code> and <code>cooccur</code>, then train with <code>glove</code>.</p>
+          </div>
+        </article>
+
+        <article class="paper-card">
+          <div class="paper-header">
+            <h3 class="paper-title">Enriching Word Vectors with Subword Information</h3>
+            <div class="paper-meta">
+              <span>Bojanowski et al.</span>
+              <span>2017</span>
+              <span>Facebook AI / ACL (FastText)</span>
+            </div>
+            <div class="paper-links">
+              <a href="https://arxiv.org/pdf/1607.04606" target="_blank" rel="noopener">PDF</a>
+              <a href="https://arxiv.org/abs/1607.04606" target="_blank" rel="noopener">arXiv</a>
+              <a href="https://github.com/facebookresearch/fastText" target="_blank" rel="noopener">Code (GitHub)</a>
+            </div>
+          </div>
+
+          <div class="paper-block">
+            <h4>Core idea</h4>
+            <p>Words are not atomic: represent each word as the <strong>sum of its character n-gram vectors</strong>. E.g. “playing” → <code>&lt;pl</code>, <code>pla</code>, <code>lay</code>, … each with a vector; word vector = sum of these. Same training objective as Word2Vec (Skip-gram or CBOW), but the word representation is built from subword units.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Problem it addresses</h4>
+            <p>Word2Vec and GloVe assign one vector per word. Rare words get few updates; <strong>out-of-vocabulary (OOV)</strong> words have no vector at all. Morphologically rich languages (e.g. Arabic) have many word forms that share roots—treating each form as a separate token wastes signal.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What it solves</h4>
+            <p>Vectors for <strong>rare and unseen words</strong> by composing n-gram vectors. Morphology is captured (run, running, runner share subwords). At test time, a new word like “unhappiness” gets a vector from its character n-grams even if never seen in training.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>What remains</h4>
+            <p>Still one representation per word (the sum of n-grams)—no context sensitivity. “Bank” (financial vs river) has one vector. Next step: contextual representations (Phase B/C) where the same word gets different vectors in different sentences.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Structure</h4>
+            <ul class="paper-structure-list">
+              <li><span class="arrow">→</span> Limits of word-level embeddings (rare words, OOV)</li>
+              <li><span class="arrow">→</span> Subword model: character n-grams, boundary symbols</li>
+              <li><span class="arrow">→</span> Skip-gram with subword representation; hashing</li>
+              <li><span class="arrow">→</span> Experiments: similarity, analogy, morphology</li>
+            </ul>
+          </div>
+
+          <div class="paper-block">
+            <h4>Visual — Word = sum of subword vectors</h4>
+            <p>Word2Vec: <code>word → one vector</code>. FastText: <code>word → set of character n-grams → sum of their vectors</code>. Example for “playing”:</p>
+            <pre style="font-size:0.85rem; margin:0.5rem 0; background:var(--code-bg); color:var(--code-text); padding:1rem; border-radius:8px;">playing  →  n-grams: &lt;pl, pla, lay, ayi, yin, ing, ng&gt;
+vector(playing) = vector(&lt;pl) + vector(pla) + vector(lay) + ...
+So: play, player, playing, played  share subwords → related vectors.
+OOV "unhappiness" → vector from &lt;un, unh, hap, app, ...  even if never seen.</pre>
+          </div>
+
+          <div class="paper-block">
+            <h4>Try it: FastText with Gensim</h4>
+            <p>Same API as Word2Vec; use <code>FastText</code> instead. Subwords are built automatically; you get vectors for unseen words.</p>
+            <div class="code-block"><pre><code>from gensim.models import FastText
+
+sentences = [
+    ["the", "cat", "sat", "on", "the", "mat", "."],
+    ["the", "dog", "sat", "on", "the", "mat", "."],
+    ["cats", "and", "dogs", "are", "animals", "."],
+    ["the", "cat", "and", "the", "dog", "played", "."],
+]
+model = FastText(sentences, vector_size=8, window=2, min_count=1,
+                 sg=1, min_n=2, max_n=4, epochs=5, seed=42)
+wv = model.wv
+print("Vocab size:", len(wv))
+# Unseen word: still get a vector (sum of its character n-grams)
+print("Embedding for 'cat':", wv["cat"])
+print("Embedding for OOV 'catt':", wv["catt"])  # similar to 'cat'
+print("Most similar to 'cat':", wv.most_similar("cat", topn=3))</code></pre><button class="copy-btn" data-copy>Copy</button></div>
+            <p style="font-size:0.9rem; color: var(--text-muted);">FastText uses <code>min_n</code>, <code>max_n</code> for character n-gram range. Words not in the training vocab still get vectors via their subwords.</p>
+          </div>
+
+          <div class="paper-block">
+            <h4>Comparison</h4>
+            <p><strong>Word2Vec</strong> → semantic similarity (local prediction). <strong>GloVe</strong> → statistical structure (global co-occurrence). <strong>FastText</strong> → morphological structure (subwords). Together they form the first generation of word embeddings.</p>
+          </div>
+        </article>
+
+        <div class="paper-card" style="border-left: 4px solid var(--accent);">
+          <h3 style="margin-top:0;">Brief summary of the papers</h3>
+          <ul style="margin-bottom:1.25rem;">
+            <li><strong>Word2Vec (Paper 1):</strong> CBOW and Skip-gram learn dense word vectors by predicting context; hierarchical softmax makes training efficient. One vector per word; semantic similarity and linear analogies emerge.</li>
+            <li><strong>Word2Vec (Paper 2):</strong> Negative sampling and subsampling speed up training and balance rare vs frequent words; phrase tokens (e.g. “New_York”) give multi-word expressions their own vectors. Same pipeline, better scale and compositionality.</li>
+            <li><strong>GloVe:</strong> Builds a global word–word co-occurrence matrix and fits vectors so that dot products approximate log co-occurrence ratios. Meaning is explicitly tied to corpus statistics; often stronger on analogy/similarity. Does not fix word order or OOV.</li>
+            <li><strong>FastText:</strong> Represents each word as the sum of its character n-gram vectors. Same Skip-gram/CBOW objective, but subword structure gives vectors for rare and unseen words and captures morphology. Does not fix context sensitivity.</li>
+          </ul>
+
+          <h3 style="margin-top:1.5rem;">Phase A (Phase 1) — Summary in detail</h3>
+          <p><strong>What Phase A covered:</strong> The first generation of <strong>word-level embeddings</strong>: each word (or phrase) has one fixed vector, learned from large text corpora. We moved from one-hot and count-based representations to dense, low-dimensional vectors that capture similarity, analogies, and (with FastText) morphology and OOV.</p>
+          <p><strong>Problem → solution chain:</strong> (1) One-hot is huge and has no semantics → Word2Vec learns from local prediction (CBOW/Skip-gram). (2) Full softmax is expensive → hierarchical softmax, then negative sampling. (3) No clear statistical story → GloVe uses global co-occurrence and ratios. (4) Rare and OOV words fail → FastText uses character n-grams so that word vector = sum of subword vectors.</p>
+          <p><strong>What we can do now:</strong> Train or use pre-trained Word2Vec, GloVe, or FastText; get similarity, analogies, and (with FastText) embeddings for unseen words; combine word vectors (e.g. average) for sentences. These embeddings are the base for many downstream tasks and for understanding the next step: context-sensitive representations.</p>
+          <p><strong>What remains unsolved in Phase A:</strong> The same word always has the same vector—no sensitivity to context (“bank” in “river bank” vs “bank account”). Word order is not modeled. Polysemy is not handled. The next phase addresses these by making the representation of each token depend on the full sentence or document.</p>
+
+          <h3 style="margin-top:1.5rem;">Lead-in to the next phase</h3>
+          <p>The natural next step is <strong>contextual representations</strong>: the same word gets different vectors in different contexts. That requires models that read the whole sentence or sequence—recurrent networks (RNNs, LSTMs), then attention and transformers. In Phase B/C we move from <em>one vector per word type</em> to <em>one vector per token in context</em>, and from word embeddings to sentence and document encoders. That is the bridge to modern NLP: BERT, sentence embeddings, RAG, and LLMs.</p>
+        </div>
+      </section>
+
+      <section class="section" id="coffee-flavor-map-phase1">
+        <h2><span class="num">★</span> Case study: Coffee Flavor Map — Phase 1 (Word2Vec, GloVe &amp; FastText)</h2>
+        <p>This section documents a <strong>complete applied project</strong> that implements Phase A in practice: a <strong>semantic space for coffee flavors</strong> trained on one shared corpus, with <strong>three global embedding methods</strong> compared side by side (same <code>corpus.txt</code>, aligned hyperparameters where possible). It closes the loop between the theory in this guide—Word2Vec, GloVe, FastText—and runnable notebooks, saved outputs, and a written verdict.</p>
+
+        <h3>Public repository</h3>
+        <p>The Coffee Flavor Map code, notebooks, and docs live in their own repo (not bundled inside this guide’s static files): <a href="https://github.com/YOUSEF-ysfxjo/coffee-flavor-map" target="_blank" rel="noopener">github.com/YOUSEF-ysfxjo/coffee-flavor-map</a>. Clone that repo to reproduce training and read <code>README.md</code>, <code>WORK_PLAN.md</code>, and <code>phase1_global/EMBEDDINGS_COMPARE.md</code> in full.</p>
+
+        <h3>Goal and scope</h3>
+        <p><strong>Goal:</strong> Build a <strong>semantic digital space</strong> for coffee-tasting language so related flavors (e.g. lemon, citrus, jasmine; chocolate, cocoa, nutty) sit close in the embedding space, and analogies (e.g. <em>berry + chocolate − lemon ≈ ?</em>) yield plausible terms. <strong>Phase 1</strong> covers <strong>Phase A</strong> of this guide—one vector per word type—by training <strong>Word2Vec</strong> (Gensim), <strong>GloVe</strong> (co-occurrence + mittens), and <strong>FastText</strong> (subword n-grams) on the same processed text. A later <strong>Phase 2</strong> can add contextual embeddings; <strong>Phase 3</strong> benchmarking remains on the roadmap.</p>
+
+        <h3>Where the creativity and innovation are</h3>
+        <ul>
+          <li><strong>Domain choice:</strong> Coffee reviews are a narrow, real-world domain with rich flavor vocabulary (aroma, mouthfeel, finish), so the learned space is interpretable.</li>
+          <li><strong>End-to-end pipeline:</strong> Raw CSV → <code>build_corpus.py</code> → one sentence per line → three training notebooks → similarity tables, <code>most_similar</code>, analogies, PCA plots—documented and reproducible.</li>
+          <li><strong>Fair comparison:</strong> Same corpus and aligned settings (<code>min_count=10</code>, <code>window=5</code>, <code>vector_size=100</code>; skip-gram for Word2Vec/FastText; GloVe with a co-occurrence matrix and mittens). Full numbers and neighbor dumps are in <code>EMBEDDINGS_COMPARE.md</code>.</li>
+          <li><strong>Evaluation design:</strong> A fixed list of flavor terms, pairwise cosine similarity within that list, and anchor <code>most_similar</code> queries—turning generic embedding APIs into a domain-specific “flavor neighborhood.”</li>
+        </ul>
+
+        <h3>What we achieved (Phase 1)</h3>
+        <ul>
+          <li><strong>Data:</strong> Kaggle <code>simplified_coffee.csv</code> (1,246 reviews) → 5,092 sentence segments in <code>data/processed/corpus.txt</code> (lowercase, punctuation stripped, hyphens kept, sentence boundaries).</li>
+          <li><strong>Three trained runs:</strong> Word2Vec (Skip-gram, 5 epochs) → <code>word2vec.model</code>; GloVe-style vectors → <code>glove_vectors.npz</code>; FastText (skip-gram + char n-grams)—large FastText sidecars are gitignored; regenerate via notebook after clone.</li>
+          <li><strong>Qualitative verdict</strong> (see repo for detail): on this small corpus, <strong>Word2Vec</strong> had the <strong>cleanest anchor neighbors</strong> for head words like <em>lemon</em> and <em>chocolate</em>. <strong>FastText</strong> was a strong <strong>runner-up</strong> on the flavor subset and PCA spread; <strong>GloVe</strong> was harder to read here (small corpus, spurious function-word neighbors). Analogies stayed noisy across all three—expected at this scale.</li>
+          <li><strong>Visualization:</strong> PCA 2D plots of the flavor-term matrix for each model; used as a geometric sanity check, not a single score of “quality.”</li>
+        </ul>
+
+        <h3>Why classic embeddings still matter</h3>
+        <p>These models are <strong>not</strong> transformers; they use one vector per word type. That keeps the pipeline <strong>interpretable</strong> and <strong>cheap to train</strong> on CPU, and it makes the comparison to future <strong>contextual</strong> models (Phase 2) meaningful. The point of Phase 1 is to learn <strong>how</strong> distributional statistics become geometry—then choose Word2Vec, GloVe, or FastText when morphology or global co-occurrence matters for <em>your</em> data.</p>
+
+        <h3>Project artifacts (in the coffee-flavor-map repo)</h3>
+        <ul>
+          <li><strong>Notebooks:</strong> <code>phase1_global/word2vec_train.ipynb</code>, <code>glove_train.ipynb</code>, <code>fasttext_train.ipynb</code> — executed versions with saved outputs (plots, prints).</li>
+          <li><strong>Comparison write-up:</strong> <code>phase1_global/EMBEDDINGS_COMPARE.md</code> — captured logs, tables, verdict, re-run instructions.</li>
+          <li><strong>Paper links:</strong> <code>phase1_global/PAPERS.md</code> — citations and URLs for Word2Vec, GloVe, FastText.</li>
+          <li><strong>Models (where committed):</strong> <code>word2vec.model</code>, <code>glove_vectors.npz</code>; FastText binary sidecars may need local regeneration (see repo <code>.gitignore</code>).</li>
+          <li><strong>Data &amp; corpus:</strong> <code>data/raw/</code>, <code>data/processed/corpus.txt</code>, <code>data/build_corpus.py</code>.</li>
+          <li><strong>Plan &amp; entrypoint:</strong> <code>WORK_PLAN.md</code>, <code>README.md</code>.</li>
+        </ul>
+
+        <p class="footer-note" style="margin-top:1rem;"><strong>Phase 1</strong> (global embeddings: Word2Vec vs GloVe vs FastText on one corpus) is <strong>documented and compared</strong> in the repo above. <strong>Next</strong> for the larger Coffee Flavor Map project: Phase 2 (contextual embeddings) and Phase 3 (benchmarking), when you are ready. This case study remains the bridge between the theory in this guide and the code on GitHub.</p>
+      </section>
+
+      <p class="footer-note">Summary compiled from foundational ML/NLP concepts. Topics continue with: RNNs → LSTMs → Attention → Transformers → LLMs.</p>
+    </main>
+    <div></div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# لا ترفع ملفات الأسرار (احتفظ بـ .env.example كقالب فقط)
+.env
+.env.local
+
+# ملفات كبيرة (تجاوز حد GitHub ~50 MB)
+MLOps-Community-GPU-Guide.pdf
+
+# Python virtualenvs (never commit; e.g. coffee-flavor-map/.venv39 is hundreds of MB)
+.venv/
+**/.venv*/
+.venv39/
+
+# Gensim FastText: tiny `fasttext.model` + huge `fasttext.model.*` n-gram weights (often 100MB+; GitHub hard limit 100MB/file).
+# Do not commit either; after clone run `fasttext_train.ipynb` in `coffee-flavor-map/phase1_global/`.
+coffee-flavor-map/phase1_global/fasttext.model
+coffee-flavor-map/phase1_global/fasttext.model.*
+
+# مجلد فرعي كان ريبو (تجنب خطأ submodule)
+word2vec/
+
+# Bloat — link to arXiv / live site instead
+*.pdf
+*.jfif
